@@ -1,18 +1,19 @@
-const mysql = require('mysql2');
+import mysql from 'mysql2';
 
-const connection = mysql.createConnection({
+const pool = mysql.createConnection({
     host: 'localhost',
     user: 'root',
     password: 'qwerty',
-    database: 'your_database'
+    database: 'joga_mysql_oop'
 });
 
-connection.connect((err) => {
+pool.connect((err, connection) => {
     if (err) {
         console.error('Error connecting to MySQL:', err.stack);
         return;
     }
-    console.log('Connected to MySQL as id', connection.threadId);
+    console.log('Connected to MySQL');
+    
 });
 
-module.exports = connection;
+export default pool;
