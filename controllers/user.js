@@ -52,6 +52,37 @@ class UserController {
       res.status(500).json({ error: 'Registration failed' });
     }
   }
+  async login(req, res) {
+    try {
+      const { username, password } = req.body;
+
+      // Kontroll: kas kasutaja üldse olemas
+      const user = await userModel.findByUsername(username);
+      if (!user) {
+        return res.status(400).json({ error: 'User not found' });
+      }
+
+      // Kontroll: kas parool klapib
+      const isPasswordValid = await bcrypt.compare(password, user.password);
+      if (!isPasswordValid) {
+        return res.status(401).json({ error: 'Invalid password' });
+      }
+
+      // Sessioon
+      req.session.user = {
+        user_id: user.id,
+        username: user.username,
+      };
+
+      return res.json({
+        message: 'Login successful',
+        user: req.session.user,
+      });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: 'Login failed' });
+    }
+  }
 }
 
 export default new UserController();
