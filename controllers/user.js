@@ -6,11 +6,34 @@ const userModel = new UserModel();
 class UserController {
   async register(req, res) {
     try {
-      const cryptPassword = await bcrypt.hash(req.body.password, 10);
+      const { username, email, password } = req.body;
 
+      // Kontroll: kas username juba olemas
+      const existingUser = await userModel.findByUsername(username);
+      if (existingUser) {
+        return res.status(400).json({ error: 'Username already exists' });
+      }
+
+      // Kontroll: parooli pikkus
+      if (!password || password.length < 8) {
+        return res.status(400).json({ error: 'Password must be at least 8 characters long' });
+      }
+
+      // (Valikuline) Kontroll: keerukus (suur, väike, number, erimärk)
+      const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+      if (!passwordRegex.test(password)) {
+        return res.status(400).json({
+          error: 'Password must contain at least one uppercase letter, one lowercase letter, one number and one special character',
+        });
+      }
+
+      // Krüpteerime parooli
+      const cryptPassword = await bcrypt.hash(password, 10);
+
+      // Lisame andmebaasi
       const registeredId = await userModel.create({
-        username: req.body.username,
-        email: req.body.email,
+        username,
+        email,
         password: cryptPassword,
       });
 
@@ -20,9 +43,9 @@ class UserController {
           username: userData.username,
           user_id: userData.id,
         };
-        res.json({ message: 'Registration successful', user: req.session.user });
+        return res.json({ message: 'Registration successful', user: req.session.user });
       } else {
-        res.status(500).json({ error: 'User not created' });
+        return res.status(500).json({ error: 'User not created' });
       }
     } catch (error) {
       console.error(error);
