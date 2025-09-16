@@ -2,7 +2,7 @@ import BaseSQLModel from './base.js';
 
 class UserModel extends BaseSQLModel {
   constructor() {
-    super('users'); // tabeli nimi
+    super('users');
   }
 
   async findByUsername(username) {

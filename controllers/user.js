@@ -35,6 +35,7 @@ class UserController {
         username,
         email,
         password: cryptPassword,
+        role: 'user',
       });
 
       if (registeredId) {
@@ -42,6 +43,7 @@ class UserController {
         req.session.user = {
           username: userData.username,
           user_id: userData.id,
+          role: userData.role,
         };
         return res.json({ message: 'Registration successful', user: req.session.user });
       } else {
@@ -72,6 +74,7 @@ class UserController {
       req.session.user = {
         user_id: user.id,
         username: user.username,
+        role: user.role,
       };
 
       return res.json({
