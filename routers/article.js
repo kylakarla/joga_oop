@@ -4,7 +4,8 @@ import  articleController from '../controllers/article.js';
 
 // Näide: kõik artiklid
 router.get('/', (req, res) => articleController.getAllArticles(req, res));
-router.get('/article/:slug', (req, res) => articleController.getArticlesBySlug(req, res));
+router.get('/article/:slug', (req, res) => articleController.getArticleBySlug(req, res));
+router.post('/create', (req, res) => articleController.createNewArticle(req, res));
 
 
 // Lisa vajadusel teised route'id...

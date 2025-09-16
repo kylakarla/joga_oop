@@ -2,7 +2,7 @@ import express from 'express';
 const app = express();
 const PORT = 3026;
 
-
+app.use(express.urlencoded({ extended: true }));
 // Middleware for JSON parsing
 app.use(express.json());
 import authorRouter from './routers/author.js';
@@ -11,7 +11,7 @@ import authorRouter from './routers/author.js';
 
 // Import and use the article router
 import articleRouter from './routers/article.js';
-app.use('/', articleRouter);
+app.use('/article', articleRouter);
 app.use('/author', authorRouter);
 
 

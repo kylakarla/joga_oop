@@ -18,7 +18,11 @@ async findOne(slug) {
         const article = await super.findMany('author_id', author.id);
         return article;
     }
-} 
+    async create(article) {
+        const newArticleId = await super.create(article);
+        return newArticleId;
+    } 
+}
 
 
 export default ArticleModel;
