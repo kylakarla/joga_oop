@@ -2,8 +2,24 @@ import express from 'express';
 const app = express();
 const PORT = 3026;
 import session from 'express-session';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 app.use(express.urlencoded({ extended: true }));
+
+import hbs from 'express-handlebars';
+app.set ('views', path.join(__dirname, 'views'));
+app.set('view engine', 'hbs');
+app.engine('hbs', hbs.engine({ extname: 'hbs', 
+    defaultLayout: 'main', layoutsDir: __dirname + '/views/layouts/' }));
+
+
+
+
+
+
 // Middleware for JSON parsing
 app.use(express.json());
 import authorRouter from './routers/author.js';
